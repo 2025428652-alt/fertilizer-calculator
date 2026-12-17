@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Oil Palm Fertilizer Calculator</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f2f2;
+padding:40px;
+}
+
+.container{
+background:white;
+max-width:500px;
+margin:auto;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h2{
+text-align:center;
+color:#2E7D32;
+}
+
+label{
+display:block;
+margin-top:15px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:5px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+background:#2E7D32;
+color:white;
+border:none;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1B5E20;
+}
+
+.result{
+margin-top:20px;
+font-size:18px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Oil Palm Fertilizer Calculator</h2>
+
+<label>Area (ha)</label>
+<input id="area" type="number">
+
+<label>Trees per hectare</label>
+<input id="trees" type="number" value="136">
+
+<label>Fertilizer per tree (kg)</label>
+<input id="fertilizer" type="number">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let area=parseFloat(document.getElementById("area").value);
+
+let trees=parseFloat(document.getElementById("trees").value);
+
+let fert=parseFloat(document.getElementById("fertilizer").value);
+
+let totalTrees=area*trees;
+
+let totalKg=totalTrees*fert;
+
+let bags=totalKg/50;
+
+document.getElementById("result").innerHTML=
+"<b>Total Trees:</b> "+totalTrees.toFixed(0)+"<br><br>"+
+"<b>Total Fertilizer:</b> "+totalKg.toFixed(2)+" kg<br><br>"+
+"<b>50 kg Bags Needed:</b> "+bags.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>
