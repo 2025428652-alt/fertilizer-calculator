@@ -6,9 +6,10 @@
 <title>Oil Palm Fertilizer Calculator</title>
 
 <style>
+
 body{
-    font-family:Arial,sans-serif;
-    background:#eef5ee;
+    font-family:Arial, sans-serif;
+    background:#edf7ed;
     margin:0;
     padding:40px;
 }
@@ -16,15 +17,15 @@ body{
 .container{
     max-width:550px;
     margin:auto;
-    background:#ffffff;
+    background:white;
     padding:30px;
     border-radius:12px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
 }
 
 h2{
     text-align:center;
-    color:#2e7d32;
+    color:#2E7D32;
 }
 
 label{
@@ -37,9 +38,9 @@ input,select{
     width:100%;
     padding:10px;
     margin-top:6px;
+    font-size:16px;
     border:1px solid #ccc;
     border-radius:6px;
-    font-size:16px;
     box-sizing:border-box;
 }
 
@@ -47,16 +48,16 @@ button{
     width:100%;
     margin-top:25px;
     padding:12px;
-    background:#2e7d32;
-    color:white;
+    font-size:17px;
     border:none;
     border-radius:6px;
-    font-size:17px;
+    background:#2E7D32;
+    color:white;
     cursor:pointer;
 }
 
 button:hover{
-    background:#1b5e20;
+    background:#1B5E20;
 }
 
 .result{
@@ -70,9 +71,10 @@ button:hover{
 
 .footer{
     margin-top:20px;
-    font-size:12px;
+    font-size:13px;
     color:#666;
 }
+
 </style>
 
 </head>
@@ -90,25 +92,37 @@ button:hover{
 <input type="number" id="trees" value="136">
 
 <label>Select Fertilizer</label>
+
 <select id="fertilizer">
+
+<option value="NPK">NPK</option>
+
 <option value="Urea">Urea</option>
-<option value="MOP">Muriate of Potash (MOP)</option>
-<option value="NPK">NPK 15:15:15</option>
+
+<option value="MOP">MOP</option>
+
 </select>
 
 <button onclick="calculate()">Calculate</button>
 
-<div class="result" id="result">
+<div id="result" class="result">
 
 Results will appear here.
 
 </div>
 
 <div class="footer">
-Reference rates used (mature oil palm):
-<br>• Urea = 1.75 kg/palm/year
-<br>• MOP = 2.50 kg/palm/year
-<br>• NPK 15:15:15 = 4.00 kg/palm/year
+
+<b>Application Rate (Per Cycle)</b>
+
+<br>NPK = 1 kg/palm/cycle
+
+<br>Urea = 1 kg/palm/cycle
+
+<br>MOP = 1 kg/palm/cycle
+
+<br><br>Assumption: 3 fertilizer application cycles per year.
+
 </div>
 
 </div>
@@ -124,61 +138,55 @@ let trees = parseFloat(document.getElementById("trees").value);
 let fertilizer = document.getElementById("fertilizer").value;
 
 if(isNaN(area) || area<=0){
-    alert("Please enter a valid plantation area.");
-    return;
+
+alert("Please enter a valid plantation area.");
+
+return;
+
 }
 
-let rate=0;
-
-if(fertilizer=="Urea"){
-    rate=1.75;
-}
-
-else if(fertilizer=="MOP"){
-    rate=2.50;
-}
-
-else if(fertilizer=="NPK"){
-    rate=4.00;
-}
+let rate = 1.0;
 
 let totalPalms = area * trees;
 
 let totalFertilizer = totalPalms * rate;
 
-let bags = Math.ceil(totalFertilizer/50);
+let bags = Math.ceil(totalFertilizer / 50);
 
-document.getElementById("result").innerHTML=
+document.getElementById("result").innerHTML =
 
 "<strong>Total Oil Palm Trees:</strong> "
-+ totalPalms.toLocaleString() +
++ totalPalms.toLocaleString()
 
-"<br><br>" +
++ "<br><br>"
 
-"<strong>Selected Fertilizer:</strong> "
-+ fertilizer +
++ "<strong>Selected Fertilizer:</strong> "
++ fertilizer
 
-"<br><br>" +
++ "<br><br>"
 
-"<strong>Recommended Rate:</strong> "
++ "<strong>Application Rate:</strong> "
 + rate.toFixed(2)
-+ " kg/palm/year" +
++ " kg/palm/cycle"
 
-"<br><br>" +
++ "<br><br>"
 
-"<strong>Total Fertilizer Required:</strong> "
++ "<strong>Total Fertilizer Required:</strong> "
 + totalFertilizer.toFixed(2)
-+ " kg" +
++ " kg"
 
-"<br><br>" +
++ "<br><br>"
 
-"<strong>50 kg Bags Required:</strong> "
-+ bags +
-" bags";
++ "<strong>50 kg Bags Required:</strong> "
++ bags
++ " bags";
 
 }
 
 </script>
+
+</body>
+</html>
 
 </body>
 </html>
