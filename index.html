@@ -1,60 +1,77 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oil Palm Fertilizer Calculator</title>
 
 <style>
 body{
-font-family:Arial;
-background:#f2f2f2;
-padding:40px;
+    font-family:Arial,sans-serif;
+    background:#eef5ee;
+    margin:0;
+    padding:40px;
 }
 
 .container{
-background:white;
-max-width:500px;
-margin:auto;
-padding:25px;
-border-radius:10px;
-box-shadow:0 0 10px rgba(0,0,0,.2);
+    max-width:550px;
+    margin:auto;
+    background:#ffffff;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
 }
 
 h2{
-text-align:center;
-color:#2E7D32;
+    text-align:center;
+    color:#2e7d32;
 }
 
 label{
-display:block;
-margin-top:15px;
+    display:block;
+    margin-top:18px;
+    font-weight:bold;
 }
 
-input{
-width:100%;
-padding:10px;
-margin-top:5px;
-font-size:16px;
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+    box-sizing:border-box;
 }
 
 button{
-width:100%;
-padding:12px;
-margin-top:20px;
-background:#2E7D32;
-color:white;
-border:none;
-font-size:16px;
-cursor:pointer;
+    width:100%;
+    margin-top:25px;
+    padding:12px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:17px;
+    cursor:pointer;
 }
 
 button:hover{
-background:#1B5E20;
+    background:#1b5e20;
 }
 
 .result{
-margin-top:20px;
-font-size:18px;
+    margin-top:25px;
+    padding:20px;
+    background:#f4f9f4;
+    border-radius:8px;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.footer{
+    margin-top:20px;
+    font-size:12px;
+    color:#666;
 }
 </style>
 
@@ -64,20 +81,35 @@ font-size:18px;
 
 <div class="container">
 
-<h2>Oil Palm Fertilizer Calculator</h2>
+<h2>🌴 Oil Palm Fertilizer Calculator</h2>
 
-<label>Area (ha)</label>
-<input id="area" type="number">
+<label>Plantation Area (ha)</label>
+<input type="number" id="area" placeholder="Example: 10">
 
-<label>Trees per hectare</label>
-<input id="trees" type="number" value="136">
+<label>Planting Density (Trees/ha)</label>
+<input type="number" id="trees" value="136">
 
-<label>Fertilizer per tree (kg)</label>
-<input id="fertilizer" type="number">
+<label>Select Fertilizer</label>
+<select id="fertilizer">
+<option value="Urea">Urea</option>
+<option value="MOP">Muriate of Potash (MOP)</option>
+<option value="NPK">NPK 15:15:15</option>
+</select>
 
 <button onclick="calculate()">Calculate</button>
 
-<div class="result" id="result"></div>
+<div class="result" id="result">
+
+Results will appear here.
+
+</div>
+
+<div class="footer">
+Reference rates used (mature oil palm):
+<br>• Urea = 1.75 kg/palm/year
+<br>• MOP = 2.50 kg/palm/year
+<br>• NPK 15:15:15 = 4.00 kg/palm/year
+</div>
 
 </div>
 
@@ -85,22 +117,64 @@ font-size:18px;
 
 function calculate(){
 
-let area=parseFloat(document.getElementById("area").value);
+let area = parseFloat(document.getElementById("area").value);
 
-let trees=parseFloat(document.getElementById("trees").value);
+let trees = parseFloat(document.getElementById("trees").value);
 
-let fert=parseFloat(document.getElementById("fertilizer").value);
+let fertilizer = document.getElementById("fertilizer").value;
 
-let totalTrees=area*trees;
+if(isNaN(area) || area<=0){
+    alert("Please enter a valid plantation area.");
+    return;
+}
 
-let totalKg=totalTrees*fert;
+let rate=0;
 
-let bags=totalKg/50;
+if(fertilizer=="Urea"){
+    rate=1.75;
+}
+
+else if(fertilizer=="MOP"){
+    rate=2.50;
+}
+
+else if(fertilizer=="NPK"){
+    rate=4.00;
+}
+
+let totalPalms = area * trees;
+
+let totalFertilizer = totalPalms * rate;
+
+let bags = Math.ceil(totalFertilizer/50);
 
 document.getElementById("result").innerHTML=
-"<b>Total Trees:</b> "+totalTrees.toFixed(0)+"<br><br>"+
-"<b>Total Fertilizer:</b> "+totalKg.toFixed(2)+" kg<br><br>"+
-"<b>50 kg Bags Needed:</b> "+bags.toFixed(2);
+
+"<strong>Total Oil Palm Trees:</strong> "
++ totalPalms.toLocaleString() +
+
+"<br><br>" +
+
+"<strong>Selected Fertilizer:</strong> "
++ fertilizer +
+
+"<br><br>" +
+
+"<strong>Recommended Rate:</strong> "
++ rate.toFixed(2)
++ " kg/palm/year" +
+
+"<br><br>" +
+
+"<strong>Total Fertilizer Required:</strong> "
++ totalFertilizer.toFixed(2)
++ " kg" +
+
+"<br><br>" +
+
+"<strong>50 kg Bags Required:</strong> "
++ bags +
+" bags";
 
 }
 
